@@ -2,7 +2,7 @@
 // file: pdf 폴더 안 경로 또는 외부 공개 링크(https://...)
 window.GUIDES = {
   "5":  { title: "컴퓨터 사이언스 & AI 5+",  color: "#FDE9E9", accent: "#B8424C", items: [
-    { name: "예시 모델 1", file: "pdf/5/sample-1.pdf", note: "" }
+    { name: "예시 모델 1", file: "pdf/5/left.pdf", note: "" }
   ]},
   "8":  { title: "컴퓨터 사이언스 & AI 8+",  color: "#FAE9C4", accent: "#A06A0A", items: [
     { name: "예시 모델 1", file: "pdf/8/sample-1.pdf", note: "" }
