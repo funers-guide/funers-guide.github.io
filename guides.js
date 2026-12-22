@@ -3,6 +3,7 @@
 window.GUIDES = {
   "5":  { title: "컴퓨터 사이언스 & AI 5+",  color: "#FDE9E9", accent: "#B8424C", items: [
     { name: "5+ 모델", file: "pdf/5/left.pdf", note: "1번" }
+    { name: "5+ 모델", file: "pdf/5/left.pdf", note: "2번" }
   ]},
   "8":  { title: "컴퓨터 사이언스 & AI 8+",  color: "#FAE9C4", accent: "#A06A0A", items: [
     { name: "8+ 모델 1", file: "pdf/8/sample-1.pdf", note: "" }
