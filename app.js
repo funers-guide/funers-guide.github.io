@@ -10,7 +10,9 @@
     var sum=document.createElement('summary'); sum.textContent=(sec.title||'조립도')+' ('+(sec.items||[]).length+')'; sum.style.color=g.accent; box.appendChild(sum);
     (sec.items||[]).forEach(function(it){
       var href=safeHref(it.file||''); if(!href) return;
-      var a=document.createElement('a'); a.className='card'; a.href=href; a.target='_blank'; a.rel='noopener noreferrer';
+      var a=document.createElement('a'); a.className='card';
+      if(/^\/pdf\/.+\.pdf$/i.test(href)){ a.href='/viewer.html?f='+encodeURIComponent(href.slice(1))+'&t='+encodeURIComponent(it.name||''); }
+      else { a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; }
       var src=it.img?safeHref(it.img):null;
       if(src){var im=document.createElement('img');im.className='thumb';im.src=src;im.alt='';im.loading='lazy';
         im.onerror=function(){this.style.visibility='hidden';};a.appendChild(im);}

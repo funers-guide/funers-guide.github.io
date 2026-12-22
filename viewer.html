@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>조립도</title>
+<style>
+body{margin:0;background:#EEF0F3;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2433}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.bar a{flex:none;text-decoration:none;color:#1F2433;font-size:14px;padding:6px 10px;border-radius:999px;background:#F1F2F5}
+.bar h1{flex:1;margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pages{max-width:1100px;margin:0 auto;padding:10px 8px 40px}
+.pg{background:#fff;margin:0 0 10px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.pg canvas{display:block;width:100%;height:auto}
+.msg{text-align:center;padding:40px 16px;font-size:15px}
+.tip{text-align:center;font-size:12px;opacity:.6;margin:4px 0 10px}
+</style></head><body>
+<div class="bar"><a href="javascript:history.length>1?history.back():location.href='/'">← 목록</a><h1 id="t">조립도</h1><a id="dl" href="#" download>저장</a></div>
+<div id="pages"><div class="msg" id="msg">조립도를 불러오는 중이에요…</div></div>
+<script type="module">
+import * as pdfjsLib from '/lib/pdfjs/pdf.min.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc='/lib/pdfjs/pdf.worker.min.js';
+const q=new URLSearchParams(location.search), f=q.get('f')||'', name=q.get('t')||'조립도';
+const msg=document.getElementById('msg'), box=document.getElementById('pages');
+document.getElementById('t').textContent=name; document.title=name;
+// 사이트 안의 pdf 폴더 파일만 허용
+if(!/^pdf\/[a-z0-9_\/-]+\.pdf$/i.test(f)||f.includes('..')){msg.textContent='잘못된 주소예요.';throw 0;}
+const url='/'+f; document.getElementById('dl').href=url;
+try{
+  const doc=await pdfjsLib.getDocument({url, isEvalSupported:false}).promise;
+  msg.remove();
+  const tip=document.createElement('div');tip.className='tip';tip.textContent='총 '+doc.numPages+'쪽 · 두 손가락으로 확대할 수 있어요';box.appendChild(tip);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);draw(e.target);}}),{rootMargin:'800px 0px'});
+  for(let i=1;i<=doc.numPages;i++){
+    const p=await doc.getPage(i), v=p.getViewport({scale:1});
+    const d=document.createElement('div');d.className='pg';d.dataset.n=i;d.style.aspectRatio=v.width+'/'+v.height;
+    d._page=p;box.appendChild(d);io.observe(d);
+  }
+  async function draw(d){
+    const p=d._page, w=d.clientWidth, dpr=Math.min(window.devicePixelRatio||1,2.5);
+    const v=p.getViewport({scale:(w*dpr)/p.getViewport({scale:1}).width});
+    const c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);
+    d.appendChild(c); await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  }
+}catch(e){msg.innerHTML='';msg.append('조립도를 열지 못했어요. ');const a=document.createElement('a');a.href=url;a.textContent='파일로 열기';msg.append(a);}
+</script></body></html>
