@@ -2,12 +2,12 @@
 // file: pdf 폴더 안 경로 또는 외부 공개 링크(https://...)
 window.GUIDES = {
   "5":  { title: "컴퓨터 사이언스 & AI 5+",  color: "#FDE9E9", accent: "#B8424C", items: [
-    { name: "5+ 모델", file: "pdf/5/left.pdf", note: "" }
+    { name: "5+ 모델", file: "pdf/5/cs_5_merged.pdf", note: "" }
   ]},
   "8":  { title: "컴퓨터 사이언스 & AI 8+",  color: "#FAE9C4", accent: "#A06A0A", items: [
-    { name: "8+ 모델 1", file: "pdf/8/sample-1.pdf", note: "" }
+    { name: "8+ 모델", file: "pdf/8/cs_8_merged.pdf", note: "" }
   ]},
   "11": { title: "컴퓨터 사이언스 & AI 11+", color: "#D7F0F1", accent: "#1C7A82", items: [
-    { name: "11+ 모델 1", file: "pdf/11/sample-1.pdf", note: "" }
+    { name: "11+ 모델", file: "pdf/11/cs_11_merged.pdf", note: "" }
   ]}
 };
